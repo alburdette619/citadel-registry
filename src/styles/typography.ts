@@ -5,7 +5,7 @@ export const typographyStyles = StyleSheet.create({
         fontSize: 18,
         lineHeight: 24,
         fontWeight: '600',
-        color: '#8BCF21'
+        color: '#8BCF21',
     },
     secondary: {
         fontSize: 14,
