@@ -1,13 +1,25 @@
-import { Text } from "react-native";
+import { useCallback } from "react";
+import { FlatList, Text } from "react-native";
 import { useGetCharacters } from "../api/characters/useCharacters";
 import { CharacterRow } from "../components/CharacterRow";
 import { Character } from "../types/ricnAndMortyApi";
 
 export const CharacterList = () => {
-  const { data, isFetching, fetchNextPage, hasNextPage, isError, error } = useGetCharacters();
-  const characters = data?.pages.flatMap(page => page.results) ?? [];
+  const { data, isFetching, isFetchingNextPage, fetchNextPage, hasNextPage, isError, error } = useGetCharacters();
+  const characters = data?.pages.flatMap(page => page.results || []) ?? [];
 
-  if (isFetching || characters.length === 0) {
+
+  const renderItem = useCallback(({ item }: { item: Character }) =>
+    <CharacterRow character={item} />,
+    []);
+
+    const handleEndReached = useCallback(() => {
+      if (hasNextPage) {
+        fetchNextPage();
+      }
+    }, [fetchNextPage, hasNextPage]);
+
+  if ((isFetching || characters.length === 0) && !isFetchingNextPage) {
     return <Text>Loading...</Text>
   }
 
@@ -16,6 +28,12 @@ export const CharacterList = () => {
   }
 
   return (
-      <CharacterRow character={characters[0] as Character} />
-  );
+    <FlatList
+      data={characters}
+      renderItem={renderItem}
+      keyExtractor={item => item.id.toString()}
+      onEndReached={handleEndReached}
+      onEndReachedThreshold={0.5}
+    />
+  )
 }
