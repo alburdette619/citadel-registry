@@ -3,10 +3,10 @@ import { getCharacterById, getCharacters } from "../rickAndMorty";
 
 export const useGetCharacters = () => useInfiniteQuery(
     {
-        initialPageParam: '0', 
-        queryKey: ['characters'], 
+        initialPageParam: '',
+        queryKey: ['characters'],
         queryFn: ({ pageParam, signal }) => getCharacters({ cursor: pageParam , signal }),
-        getNextPageParam: (lastPage) => lastPage.info?.next ?? null, 
+        getNextPageParam: (lastPage) => lastPage.info?.next ?? null,
         getPreviousPageParam: (firstPage) => firstPage.info?.prev ?? null
     }
 )
