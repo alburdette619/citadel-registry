@@ -5,9 +5,7 @@ import { handleApiError } from './errorHandler';
 export const getCharacters = async ({ cursor, signal }: { cursor: string | null; signal: AbortSignal }): Promise<RickAndMortyInfo<Character[]>> => {
     try {
         // If no cursor is provided, default to the first page
-        const endpoint = cursor ?? '/character';
-
-        console.log(`Fetching characters from: ${endpoint}`);
+        const endpoint = cursor || '/character';
 
         const { data } = await rickAndMortyClient.get<RickAndMortyInfo<Character[]>>(endpoint, { signal });
         return data;
