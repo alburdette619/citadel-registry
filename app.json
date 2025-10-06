@@ -27,6 +27,12 @@
     },
     "plugins": [
       [
+        "expo-asset",
+        {
+          "assets": ["./assets"]
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/assets/rickandmortyportal-splash.jpg",
