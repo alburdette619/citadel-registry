@@ -28,6 +28,7 @@ export const CharacterList = () => {
   } = useGetCharacters({ name: debouncedSearchQuery });
   const characters = data?.pages.flatMap(page => page.results || []) ?? [];
   const isLoading = isPending && !isFetchingNextPage;
+  const centerContent = characters.length === 0 || isLoading || isError;
 
 
   const renderItem = useCallback(({ item }: { item: Character }) =>
@@ -63,12 +64,11 @@ export const CharacterList = () => {
     refetch
   ]);
 
-  console.log({ isLoading, isError, error, charactersLength: characters.length });
-
   return (
     <SafeAreaView style={styles.container}>
+      <SearchHeader disabled={isLoading} hidden={isError} query={searchQuery} setQuery={setSearchQuery} />
       <FlatList
-        contentContainerStyle={[styles.listContent, (isLoading || isError) && styles.listContentNoData]}
+        contentContainerStyle={[styles.listContent, centerContent && styles.listContentNoData]}
         data={characters}
         getItemLayout={(_, index) => (
           { length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index }
@@ -78,12 +78,9 @@ export const CharacterList = () => {
         ListEmptyComponent={renderEmptyState}
         ListFooterComponent={isFetchingNextPage ? () => renderLoadingIndicator(50) : null}
         ListFooterComponentStyle={styles.listFooter}
-        ListHeaderComponent={<SearchHeader query={searchQuery} setQuery={setSearchQuery} />}
-        ListHeaderComponentStyle={isError || isLoading ? styles.headerHidden : undefined}
         onEndReached={handleEndReached}
         onEndReachedThreshold={0.5}
         renderItem={renderItem}
-        stickyHeaderIndices={[0]}
       />
     </SafeAreaView>
   )
@@ -95,9 +92,4 @@ const styles = StyleSheet.create({
   listContent: { flexGrow: 1, paddingHorizontal: 16 },
   listContentNoData: { justifyContent: 'center', alignItems: 'center' },
   listFooter: { marginTop: 16 },
-  headerHidden: {
-    height: 0,
-    opacity: 0,
-    pointerEvents: 'none',
-  },
 });

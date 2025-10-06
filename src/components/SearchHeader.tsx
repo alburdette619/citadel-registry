@@ -1,21 +1,31 @@
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { memo } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { rickAndMortyPalette } from "../constants/colors";
 
 interface SearchHeaderProps {
+    hidden?: boolean;
     query: string;
     setQuery: (query: string) => void;
 }
 
-const SearchHeaderComponent = ({ query, setQuery }: SearchHeaderProps) => {
+const SearchHeaderComponent = ({ hidden, query, setQuery }: SearchHeaderProps) => {
     return (
-        <View style={{ backgroundColor: rickAndMortyPalette.darkBackground }}>
+        <View style={[styles.container, hidden && styles.headerHidden]}>
             <TextInput
+                clearButtonMode="while-editing"
+                editable={!hidden}
+                onChangeText={setQuery}
                 placeholder="Search"
                 placeholderTextColor={rickAndMortyPalette.neutral}
                 style={styles.searchInput}
                 value={query}
-                onChangeText={setQuery}
+            />
+            <MaterialCommunityIcons
+                color={rickAndMortyPalette.neutral}
+                name="close-circle-outline"
+                onPress={() => setQuery('')}
+                size={24}
             />
         </View>
     );
@@ -24,15 +34,25 @@ const SearchHeaderComponent = ({ query, setQuery }: SearchHeaderProps) => {
 
 const styles = StyleSheet.create({
     container: {
+        alignItems: 'center',
         backgroundColor: rickAndMortyPalette.darkBackground,
+        flexDirection: 'row',
+        gap: 4,
+        marginBottom: 16,
+        marginHorizontal: 16,
+    },
+    headerHidden: {
+        height: 0,
+        opacity: 0,
+        pointerEvents: 'none',
     },
     searchInput: {
         color: rickAndMortyPalette.neutral,
         borderColor: rickAndMortyPalette.neutral,
         borderWidth: 1,
         borderRadius: 8,
+        flex: 1,
         height: 40,
-        marginBottom: 16,
         paddingHorizontal: 8
     }
 });
