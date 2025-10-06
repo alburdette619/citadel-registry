@@ -1,5 +1,5 @@
-import { isAxiosError } from "axios";
-import { ApiError } from "../types/api";
+import { isAxiosError } from 'axios';
+import { ApiError } from '../types/api';
 
 export const handleApiError = (error: unknown): ApiError => {
   if (isAxiosError(error)) {
