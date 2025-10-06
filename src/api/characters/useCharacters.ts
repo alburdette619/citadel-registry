@@ -9,6 +9,7 @@ export const useGetCharacters = (filters: CharacterFilter = {}) => useInfiniteQu
         queryFn: ({ pageParam, signal }) => getCharacters({ cursor: pageParam, filters, signal, }),
         getNextPageParam: (lastPage) => lastPage.info?.next ?? null,
         getPreviousPageParam: (firstPage) => firstPage.info?.prev ?? null,
+        placeholderData: (previousData) => previousData,
     }
 )
 
