@@ -34,8 +34,10 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
         switch (status) {
             case "Alive":
                 icon = "heart-outline";
+                break;
             case "Dead":
                 icon = "skull-outline";
+                break;
         }
 
         // Capitalize first letter of status, case varies.
