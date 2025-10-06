@@ -12,5 +12,5 @@ export const RootStack =() =>{
 }
 
 const styles = {
-  container: { flex: 1, marginLeft: 16, marginRight: 16 }
+  container: { flex: 1, marginLeft: 16, marginRight: 16, marginBottom: 16 }
 }
