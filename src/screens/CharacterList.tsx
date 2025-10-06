@@ -64,7 +64,7 @@ export const CharacterList = () => {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: rickAndMortyPalette.darkBackground },
+  container: { flex: 1, backgroundColor: rickAndMortyPalette.darkBackground, paddingHorizontal: 16 },
   listContent: { flexGrow: 1, paddingBottom: 16 },
   listContentNoData: { justifyContent: 'center', alignItems: 'center' },
   listFooter: { marginTop: 16 },

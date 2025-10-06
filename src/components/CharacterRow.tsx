@@ -22,7 +22,7 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
     } = character
 
     const episodeCountText = useMemo(() => {
-        const isPlural = episode.length !== 1;
+        const isPlural = episode.length > 1;
 
         return `${episode.length} episode${isPlural ? "s" : ""}`
     }, [episode.length]);
