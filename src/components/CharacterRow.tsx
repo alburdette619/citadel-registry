@@ -43,7 +43,7 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
     }, [status]);
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} testID={`character-row-${name}`}>
             <Image
                 source={{ uri: image }}
                 style={styles.image}

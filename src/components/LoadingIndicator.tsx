@@ -79,7 +79,7 @@ export const LoadingIndicator = ({ size = SIZE }: LoadingIndicatorProps) => {
     const uri = loadingImage[0].uri;
 
     return (
-        <Animated.View style={styles.root} pointerEvents="none">
+        <Animated.View style={styles.root} pointerEvents="none" testID="loading-indicator">
             <Animated.View style={[styles.spinner, containerStyle]}>
                 <Animated.Image
                     source={{ uri }}
@@ -92,7 +92,7 @@ export const LoadingIndicator = ({ size = SIZE }: LoadingIndicatorProps) => {
                 />
                 <Animated.Image
                     source={{ uri }}
-                    style={{width: size, height: size}}
+                    style={{ width: size, height: size }}
                     resizeMode="contain"
                     accessibilityIgnoresInvertColors
                 />

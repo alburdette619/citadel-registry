@@ -1,5 +1,5 @@
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { memo } from "react";
+import { memo, useCallback } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { rickAndMortyPalette } from "../constants/colors";
 
@@ -10,6 +10,10 @@ interface SearchHeaderProps {
 }
 
 const SearchHeaderComponent = ({ hidden, query, setQuery }: SearchHeaderProps) => {
+    const handleClear = useCallback(() => {
+        setQuery('');
+    }, [setQuery]);
+
     return (
         <View style={[styles.container, hidden && styles.headerHidden]}>
             <TextInput
@@ -24,7 +28,7 @@ const SearchHeaderComponent = ({ hidden, query, setQuery }: SearchHeaderProps) =
             <MaterialCommunityIcons
                 color={rickAndMortyPalette.neutral}
                 name="close-circle-outline"
-                onPress={() => setQuery('')}
+                onPress={handleClear}
                 size={24}
             />
         </View>

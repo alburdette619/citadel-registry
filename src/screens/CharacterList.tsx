@@ -16,15 +16,15 @@ export const CharacterList = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearchQuery] = useDebouncedValue(searchQuery, { wait: 400 });
 
-  const { 
-    data, 
-    error, 
-    fetchNextPage, 
-    hasNextPage, 
-    isError, 
-    isFetchingNextPage, 
-    isPending, 
-    refetch, 
+  const {
+    data,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isError,
+    isFetchingNextPage,
+    isPending,
+    refetch,
   } = useGetCharacters({ name: debouncedSearchQuery });
   const characters = data?.pages.flatMap(page => page.results || []) ?? [];
   const isLoading = isPending && !isFetchingNextPage;
@@ -46,13 +46,12 @@ export const CharacterList = () => {
   }, []);
 
   const renderEmptyState = useCallback(() => {
-    if (characters.length === 0) {
-      return <Text style={[typographyStyles.primary, styles.empty]}>&quot;The vast majority of space is empty&quot; - Rick Sanchez</Text>;
-    }
-    else if (isLoading) {
+    if (isLoading) {
       return renderLoadingIndicator();
     } else if (isError) {
       return <ErrorIndicator onRetry={refetch} />;
+    } else if (characters.length === 0) {
+      return <Text style={[typographyStyles.primary, styles.empty]} testID="empty-state">&quot;The vast majority of space is empty&quot; - Rick Sanchez</Text>;
     }
 
     return null;
@@ -66,7 +65,7 @@ export const CharacterList = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <SearchHeader disabled={isLoading} hidden={isError} query={searchQuery} setQuery={setSearchQuery} />
+      <SearchHeader hidden={isError} query={searchQuery} setQuery={setSearchQuery} />
       <FlatList
         contentContainerStyle={[styles.listContent, centerContent && styles.listContentNoData]}
         data={characters}
@@ -81,6 +80,7 @@ export const CharacterList = () => {
         onEndReached={handleEndReached}
         onEndReachedThreshold={0.5}
         renderItem={renderItem}
+        testID="character-list"
       />
     </SafeAreaView>
   )
