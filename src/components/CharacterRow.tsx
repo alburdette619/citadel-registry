@@ -8,6 +8,9 @@ interface CharacterRowProps {
     character: Character
 }
 
+const IMAGE_SIZE = 150;
+export const ROW_HEIGHT = IMAGE_SIZE + 16; // Image size + padding
+
 export const CharacterRow = ({ character }: CharacterRowProps) => {
     const {
         episode,
@@ -60,7 +63,7 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
 const styles = StyleSheet.create({
     container: { flexDirection: "row", padding: 8 },
     chipContainer: { marginTop: 4 },
-    image: { width: 150, height: 150 },
+    image: { width: IMAGE_SIZE, height: IMAGE_SIZE },
     infoContainer: { marginLeft: 8, flexShrink: 1, flexGrow: 1, justifyContent: "space-between" },
     infoSubContainer: { flexShrink: 1 },
     episodeCount: { alignSelf: "flex-end" }
