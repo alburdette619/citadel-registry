@@ -1,20 +1,21 @@
 import { StyleSheet } from "react-native";
+import { rickAndMortyPalette } from "../constants/colors";
 
 export const typographyStyles = StyleSheet.create({
     primary: {
         fontSize: 18,
         lineHeight: 24,
         fontWeight: '600',
-        color: '#8BCF21',
+        color: rickAndMortyPalette.portalGreen,
     },
     secondary: {
         fontSize: 14,
         lineHeight: 20,
-        color: '#E7E0DB',
+        color: rickAndMortyPalette.neutral,
     },
     tertiary: {
         fontSize: 12,
         lineHeight: 16,
-        color: '#E7E0DB',
+        color: rickAndMortyPalette.neutral,
     },
 });

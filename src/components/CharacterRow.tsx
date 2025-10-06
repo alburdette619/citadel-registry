@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { typographyStyles } from "../styles/typography";
 import { Character } from "../types/ricnAndMortyApi";
-import { Chip } from "./Chip";
+import { Chip, ChipIcon } from "./Chip";
 
 interface CharacterRowProps {
     character: Character
@@ -24,16 +24,19 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
         return `${episode.length} episode${isPlural ? "s" : ""}`
     }, [episode.length]);
 
-    const statusIcon = useMemo(() => {
+    const [statusText, statusIcon] = useMemo((): [string, ChipIcon] => {
+        // Assume unknown status by default.
+        let icon: ChipIcon = 'account-question-outline';
+
         switch (status) {
             case "Alive":
-                return "heart-outline";
+                icon = "heart-outline";
             case "Dead":
-                return "skull-outline";
-            case "unknown":
-            default:
-                return "account-question-outline";
+                icon = "skull-outline";
         }
+
+        // Capitalize first letter of status, case varies.
+        return [status.slice(0, 1).toUpperCase() + status.slice(1), icon];
     }, [status]);
 
     return (
@@ -43,12 +46,10 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
                 style={styles.image}
             />
             <View style={styles.infoContainer}>
-                <View>
+                <View style={styles.infoSubContainer}>
                     <Text numberOfLines={1} style={typographyStyles.primary}>{name}</Text>
-                    <View style={styles.statusContainer}>
-                        <Text style={typographyStyles.secondary}>{`${species} • ${gender}`}</Text>
-                        <Chip label={status} icon={statusIcon} />
-                    </View>
+                    <Text numberOfLines={1} style={typographyStyles.secondary}>{`${species} • ${gender}`}</Text>
+                    <Chip containerStyle={styles.chipContainer} label={statusText} icon={statusIcon} />
                 </View>
                 <Text style={[typographyStyles.tertiary, styles.episodeCount]}>{episodeCountText}</Text>
             </View>
@@ -58,9 +59,9 @@ export const CharacterRow = ({ character }: CharacterRowProps) => {
 
 const styles = StyleSheet.create({
     container: { flexDirection: "row", padding: 8 },
+    chipContainer: { marginTop: 4 },
     image: { width: 150, height: 150 },
     infoContainer: { marginLeft: 8, flexShrink: 1, flexGrow: 1, justifyContent: "space-between" },
-    infoSubContainer: { justifyContent: "space-between" },
-    statusContainer: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+    infoSubContainer: { flexShrink: 1 },
     episodeCount: { alignSelf: "flex-end" }
 });

@@ -1,14 +1,18 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, ViewStyle } from "react-native";
+import { rickAndMortyPalette } from '../constants/colors';
 
-interface ChipProps {
-    icon?:  keyof typeof MaterialCommunityIcons.glyphMap;
+export type ChipIcon = keyof typeof MaterialCommunityIcons.glyphMap;
+
+export interface ChipProps {
+    containerStyle?: ViewStyle
+    icon?: ChipIcon;
     label: string;
 }
 
-export const Chip = ({ icon, label }: ChipProps) => {
+export const Chip = ({ containerStyle, icon, label }: ChipProps) => {
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, containerStyle]}>
             {icon && <MaterialCommunityIcons name={icon} size={16} style={styles.icon} />}
             <Text style={styles.label}>{label.trim()}</Text>
         </View>
@@ -18,12 +22,12 @@ export const Chip = ({ icon, label }: ChipProps) => {
 const styles = StyleSheet.create({
     container: {
         alignItems: "center",
-        backgroundColor: "#eee",
+        backgroundColor: rickAndMortyPalette.neutral,
         borderRadius: 16,
         flexDirection: "row",
         paddingVertical: 4,
         paddingHorizontal: 12,
-        margin: 4,
+        alignSelf: "flex-start",
     },
     label: {
         fontSize: 14,
