@@ -22,5 +22,5 @@ export const ErrorIndicator = ({ onRetry }: ErrorIndicatorProps) => {
 const styles = StyleSheet.create({
     container: { justifyContent: 'center', alignItems: 'center', padding: 16 },
     errorImage: { width: 200, height: 200 },
-    errorMessage: { ...typographyStyles.secondary, marginTop: 24, textAlign: 'center' },
+    errorMessage: { ...typographyStyles.secondary, marginBottom: 4, marginTop: 24, textAlign: 'center' },
 });
