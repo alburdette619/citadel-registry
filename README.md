@@ -1,9 +1,35 @@
-# Build a Simple Mobile App with React Native & Expo
+# Citadel Registry
 
-## Objective
+This app contains the records of the Citadel on all known entities of the multiverse.
+
+## Future Improvements
+
+- Add filters for all other properties.
+- Add a details screen to show more information about the character with links to connected objects.
+- Add sorting for the list of characters.
+- Add cspell and alphabetize objects and types for better readability.
+- Add splash screen. Expo Go doesn't support it so no way to test currently (asset and plugin already included).
+
+## Harder to reach states
+
+### Loading
+
+<img src="docs/images/loading-indicator.gif" alt="Loading Indicator" width="240" />
+
+### Error
+
+<img src="docs/images/error-indicator.png" alt="Error Indicator" width="240" />
+
+---
+
+# Prompt
+
+## Build a Simple Mobile App with React Native & Expo
+
+### Objective
 Create a lightweight React Native app that fetches data from a free API and displays a list of items using a modular and well-structured component architecture.
 
-## Requirements
+### Requirements
 1. Use **Expo** to initialize the project.
 2. Fetch data from the [Public Rick and Morty API](https://rickandmortyapi.com/) to display a list of characters.
    - API Endpoint: https://rickandmortyapi.com/api/character
@@ -25,7 +51,7 @@ Create a lightweight React Native app that fetches data from a free API and disp
    - For all additional design choices beyond the list above - have fun with it! Put your own visual flair on what you’d like.
 7. (Bonus) Add infinite scrolling or pagination using React Native FlatList.
 
-## Evaluation Criteria
+### Evaluation Criteria
 - **Code structure & modularity:** Clear component hierarchy and reusability
 - **Data fetching & state management:** Proper use of React hooks (e.g., useEffect, useState) or proper usage of React Query
 - **Error handling:** Graceful handling of API failures
